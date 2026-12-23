@@ -4,16 +4,14 @@ Welcome to the chaotic carnival of my QMK setup 🥳. This repo holds the Franke
 
 ## 🤷‍♀️ What Is This?
 
-A semi–modular, slightly neurotic QMK configuration for my custom mechanical keyboard (shout‑out to the GMMK2 P96 ANSI layout). Packed with home‑row mods, sentence‑case magic, secret‑password macros, virtual‑desktop fu, and more questionable design choices.
+A semi–modular, slightly neurotic QMK configuration for my custom mechanical keyboard (shout‑out to the GMMK2 P96 ANSI layout). Packed with home‑row mods, sentence‑case magic, a hold‑Caps extend layer, and more questionable design choices.
 
 ## ✨ Features
 
 * **Home‑row Mods** tap‑dance your way through GUI/Alt/Shift/Ctrl without finger gymnastics.
 * **Sentence Case** auto‑capitalization for those who can’t be bothered to hold Shift.
-* **Secret‑macro fortress**: enter a PIN to unlock and spit out passwords or phrases on demand.
-* **Virtual Desktop Control**: switch or move windows across desktops with fancy key combos, all without installing software on your host machine.
-* **Meta Layer**: OS‑level shortcuts (Win+…), because obviously there aren't enough shortcuts already.
-* **RGB Matrix Indicators**: pin status, layer state, Caps‑lock, and function layer glowed to life.
+* **Caps Extend Layer**: tap Caps for Caps Lock, hold it for a right‑hand nav/editing cluster (ported from my kmonad config).
+* **RGB Matrix Indicators**: layer state, Caps‑lock, and function layer glowed to life.
 
 ## 🗂️ Repo Structure
 
@@ -23,16 +21,12 @@ A semi–modular, slightly neurotic QMK configuration for my custom mechanical k
 ├── custom_keycodes.h      # your secret sauce keycodes
 ├── features/              # all the broken-out logic
 │   ├── sentence_case.*    # auto-capitalization engine
-│   ├── secrets_manager.*  # PIN & password macros
-│   ├── virtual_desktop.*  # desktop-switching code
-│   ├── rgb_indicators.*   # custom RGB rules
-│   └── run_cmds.h         # run dialog helper
+│   └── rgb_indicators.*   # custom RGB rules
 ├── keymap.c               # glue wiring layers & features
 ├── keymap.json            # QMK user module imports
 ├── keymaps.h              # layer & key definitions
 ├── layers.h               # named layer constants
-├── rules.mk               # QMK build flags
-└── secrets.h              # (optional) override default PIN/passwords
+└── rules.mk               # QMK build flags
 ```
 
 *(The ancient monolithic version lives in our memory—good riddance.)*
@@ -45,8 +39,7 @@ A semi–modular, slightly neurotic QMK configuration for my custom mechanical k
    cd qmk_firmware/keyboards/gmmk2/p96/ansi
    git clone https://github.com/LordHerdier/qmk_config lordherdier
    ```
-2. If you need secrets, copy `secrets.h.example` → `secrets.h` and tweak your PIN & phrases.
-3. Ensure `rules.mk` options match your needs (RGB\_MATRIX\_ENABLE, etc.).
+2. Ensure `rules.mk` options match your needs (RGB\_MATRIX\_ENABLE, etc.).
 
 ## 🚧 Build & Flash
 

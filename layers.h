@@ -22,6 +22,6 @@ enum custom_layers {
     _RG = 2,    /**< RGB Layer - Controls for RGB lighting */
     _NM = 3,    /**< No Mod Layer - Similar to base but without modifiers */
     _NAV= 4,    /**< Navigation Layer - Arrow keys and text navigation */
+    _EXT = 5,   /**< Extend Layer - Hold Caps Lock for a right-hand nav/editing cluster */
     _FL = 10,   /**< Function Layer - F-keys, media controls, and special functions */
-    _META = 11, /**< Meta Layer - Virtual desktop switching and application launching */
 };

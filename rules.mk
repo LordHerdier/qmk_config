@@ -5,8 +5,6 @@
 # === CUSTOM FEATURES AND SOURCE FILES ===
 # Add custom C files to be compiled
 SRC += features/sentence_case.c      # Sentence case implementation
-SRC += features/secrets_manager.c    # Secure storage for sensitive data
-SRC += features/virtual_desktop.c    # Virtual desktop switching functionality
 SRC += features/rgb_indicators.c     # RGB lighting status indicators
 
 # === CORE QMK FEATURES ===
@@ -25,8 +23,6 @@ DYNAMIC_TAPPING_TERM_ENABLE = yes
 # DEFERRED_EXEC_ENABLE: Allow functions to be executed after a delay
 DEFERRED_EXEC_ENABLE = yes
 
-# AUTOCORRECT_ENABLE = yes
-
 # MOUSEKEY_ENABLE: Enable to allow keyboard to send mouse movements (See Nav Layer)
 MOUSEKEY_ENABLE = yes
 
@@ -35,17 +31,6 @@ DYNAMIC_MACRO_ENABLE = yes
 
 # KEY_LOCK_ENABLE: Enable to allow the QM_LOCK key to hold down another key
 KEY_LOCK_ENABLE = yes
-
-# TAP_DANCE_ENABLE: Configure keys to have different behavior depending on taps
-# I was was using this for some custom keys at one point, but I don't think I need it anymore
-# If you want to add tap dance functionality, you can enable this
-# and define your tap dance keycodes in custom_keycodes.h and keymaps.c
-
-# TAP_DANCE_ENABLE = yes
-
-# LEADER_ENABLE: Allows for key sequences like Vim leader commands
-# Might revisit this in the future, but for now I don't use it
-LEADER_ENABLE = no
 
 # === RGB LIGHTING ===
 # RGB_MATRIX_ENABLE: Control per-key RGB LEDs

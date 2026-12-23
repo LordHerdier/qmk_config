@@ -8,5 +8,6 @@
 #define TAPPING_TERM 200 // adjust this if you get accidental home row mod activations
 #define MANUFACTURER "Glorious"
 #define MAX_DEFERRED_EXECUTORS 10
-// #define LEADER_TIMEOUT 700
-#define SECRETS_ENABLED YES
+
+// Lets get_hold_on_other_key_press() in keymap.c apply to the caps extend key only
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY

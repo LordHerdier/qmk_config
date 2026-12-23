@@ -3,7 +3,6 @@
  * @brief Implementation of RGB indicator functionality for visual keyboard status
  * 
  * This module configures RGB LEDs to provide visual feedback about:
- * - PIN/secret entry status using the secrets manager
  * - Current active layer
  * - Caps Lock state
  * 
@@ -13,7 +12,6 @@
 
 #include "quantum.h"
 #include "layers.h"
-#include "features/secrets_manager.h"
 #include "config.h"
 
 #ifdef RGB_MATRIX_ENABLE
@@ -26,49 +24,6 @@
  * @return bool Returns false to allow RGB matrix effects to continue processing
  */
 bool rgb_indicators_implementation(void) {
-  // ------------- PIN status indicator on KC_P0 (idx 97) -------------
-  // This visualizes the current state of PIN/secret entry from the secrets manager
-  {
-      const uint8_t pin_idx = 97; // Key index for the PIN indicator (Numpad 0)
-      HSV hsv_pin;
-      
-      // Get the indicator state from the secrets manager
-      uint8_t state = secrets_get_indicator_state();
-      
-      if (state == 1) {
-          // Yellow: PIN entry mode active (waiting for PIN input)
-          hsv_pin = (HSV){ .h = 43,  .s = 255, .v = 255 };
-      } else if (state == 2) {
-          // Green: PIN successfully entered, authentication successful
-          hsv_pin = (HSV){ .h = 85,  .s = 255, .v = 255 };
-      } else {
-          // Red: Default state or PIN entry failed/locked out
-          hsv_pin = (HSV){ .h = 0,   .s = 255, .v = 255 };
-      }
-      
-      // Convert HSV to RGB and set the LED color
-      RGB rgb_pin = hsv_to_rgb(hsv_pin);
-      rgb_matrix_set_color(pin_idx, rgb_pin.r, rgb_pin.g, rgb_pin.b);
-  }
-
-  // ------------- Autocorrect status indicator on TAB (idx 36) -------------
-//   {
-//       const uint8_t autocorrect_idx = 36; // Key index for the TAB key
-//       HSV hsv_autocorrect;
-      
-//       if (autocorrect_is_enabled()) {
-//           // Purple: Autocorrect is enabled
-//           hsv_autocorrect = (HSV){ .h = 220, .s = 255, .v = 255 };
-//       } else {
-//           // Off when autocorrect is disabled
-//           hsv_autocorrect = (HSV){ .h = 0, .s = 0, .v = 0 };
-//       }
-      
-//       // Convert HSV to RGB and set the LED color
-//       RGB rgb_autocorrect = hsv_to_rgb(hsv_autocorrect);
-//       rgb_matrix_set_color(autocorrect_idx, rgb_autocorrect.r, rgb_autocorrect.g, rgb_autocorrect.b);
-//   }
-
   // ------------- Layer state indicators -------------
   // Get the current active layer
   layer_state_t st = layer_state;
