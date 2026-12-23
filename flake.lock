@@ -1,0 +1,63 @@
+{
+  "nodes": {
+    "getreuer_modules": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794065590,
+        "narHash": "sha256-FI/UXkKbqGRSjgGjqoVzdMNEVYh66eumwaUMwOduZhk=",
+        "owner": "getreuer",
+        "repo": "qmk-modules",
+        "rev": "c00d73ace9d2012605e84ac1c94d8c3d78c17666",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getreuer",
+        "repo": "qmk-modules",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "qmk_firmware": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797884058,
+        "narHash": "sha256-vO+UtAb/E0I5zlzcVYTieTqr/Z/iulJvJH2mrvn2+/4=",
+        "ref": "refs/heads/master",
+        "rev": "8994cbebf5784968a835ca128e154bf2ea82a5c5",
+        "revCount": 29751,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/qmk/qmk_firmware"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/qmk/qmk_firmware"
+      }
+    },
+    "root": {
+      "inputs": {
+        "getreuer_modules": "getreuer_modules",
+        "nixpkgs": "nixpkgs",
+        "qmk_firmware": "qmk_firmware"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
