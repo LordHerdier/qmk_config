@@ -55,8 +55,12 @@
           set -e
           # GMMK2 P96 uses the WB32 DFU bootloader. Enter it by unplugging the
           # keyboard, holding Esc (or the reset key), and plugging it back in.
-          exec ${pkgs.wb32-dfu-updater}/bin/wb32-dfu-updater_cli \
-            --toolbox-mode --dfuse-address 0x08000000 --download ${firmware}/${target}.bin --reset
+          # Download and reset must be separate invocations: passing --reset
+          # together with --download makes the updater skip the write and only
+          # reboot the board (it still prints "Reset device completed!").
+          updater=${pkgs.wb32-dfu-updater}/bin/wb32-dfu-updater_cli
+          $updater --toolbox-mode --dfuse-address 0x08000000 --download ${firmware}/${target}.bin
+          $updater --reset
         '');
       };
 

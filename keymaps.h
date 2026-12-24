@@ -28,7 +28,7 @@
 #define HOME_H LT(_NAV, KC_H)
 #define HOME_N RCTL_T(KC_N)
 #define HOME_E RSFT_T(KC_E)
-#define HOME_I RALT_T(KC_I)
+#define HOME_I LALT_T(KC_I)
 #define HOME_O RGUI_T(KC_O)
 
 // Caps Lock: tap for Caps Lock, hold for the extend layer (ported from kmonad)
